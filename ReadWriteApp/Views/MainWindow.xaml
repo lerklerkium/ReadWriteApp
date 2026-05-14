@@ -1,0 +1,100 @@
+<Window x:Class="ReadWriteApp.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Читай, Пиши и не Спиши"
+        Height="700" Width="1200"
+        WindowStartupLocation="CenterScreen"
+        WindowState="Maximized"
+        Loaded="Window_Loaded">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="80"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0" Background="{StaticResource PrimaryBrush}">
+            <StackPanel>
+                <Border Height="80" Background="#34495E" Padding="10">
+                    <TextBlock Text="ЧПС"
+                              FontSize="20"
+                              FontWeight="Bold"
+                              Foreground="White"
+                              HorizontalAlignment="Center"
+                              VerticalAlignment="Center"/>
+                </Border>
+
+                <Button x:Name="CatalogButton"
+                       Style="{StaticResource SidebarButtonStyle}"
+                       Click="CatalogButton_Click"
+                       ToolTip="Каталог книг">
+                    <Image Source="pack://siteoforigin:,,,/data/icon1.png"
+                          Width="32" Height="32"
+                          RenderOptions.BitmapScalingMode="HighQuality"/>
+                </Button>
+
+                <Button x:Name="ReadingListsButton"
+                       Style="{StaticResource SidebarButtonStyle}"
+                       Click="ReadingListsButton_Click"
+                       ToolTip="Списки чтения">
+                    <Image Source="pack://siteoforigin:,,,/data/icon2.png"
+                          Width="32" Height="32"
+                          RenderOptions.BitmapScalingMode="HighQuality"/>
+                </Button>
+
+                <Button x:Name="AdminButton"
+                       Style="{StaticResource SidebarButtonStyle}"
+                       Click="AdminButton_Click"
+                       ToolTip="Администрирование"
+                       Visibility="Collapsed">
+                    <Image Source="pack://siteoforigin:,,,/data/icon3.png"
+                          Width="32" Height="32"
+                          RenderOptions.BitmapScalingMode="HighQuality"/>
+                </Button>
+
+                <Button x:Name="AuthorButton"
+                       Style="{StaticResource SidebarButtonStyle}"
+                       Click="AuthorButton_Click"
+                       ToolTip="Страница автора"
+                       Visibility="Collapsed">
+                    <Image Source="pack://siteoforigin:,,,/data/icon4.png"
+                          Width="32" Height="32"
+                          RenderOptions.BitmapScalingMode="HighQuality"/>
+                </Button>
+
+                <Button x:Name="FrozenWarningButton"
+                       Style="{StaticResource SidebarButtonStyle}"
+                       Click="FrozenWarningButton_Click"
+                       ToolTip="Предупреждение о заморозке"
+                       Visibility="Collapsed">
+                    <Image Source="pack://siteoforigin:,,,/data/icon5.png"
+                          Width="32" Height="32"
+                          RenderOptions.BitmapScalingMode="HighQuality"/>
+                </Button>
+
+                <Button x:Name="ProfileButton"
+                       Style="{StaticResource SidebarButtonStyle}"
+                       Click="ProfileButton_Click"
+                       ToolTip="Профиль">
+                    <Image Source="pack://siteoforigin:,,,/data/icon6.png"
+                          Width="32" Height="32"
+                          RenderOptions.BitmapScalingMode="HighQuality"/>
+                </Button>
+
+                <Button Style="{StaticResource SidebarButtonStyle}"
+                       Click="LogoutButton_Click"
+                       ToolTip="Выход"
+                       VerticalAlignment="Bottom"
+                       Margin="0,20,0,10">
+                    <Image Source="pack://siteoforigin:,,,/data/icon7.png"
+                          Width="32" Height="32"
+                          RenderOptions.BitmapScalingMode="HighQuality"/>
+                </Button>
+            </StackPanel>
+        </Border>
+
+        <Frame x:Name="MainFrame"
+              Grid.Column="1"
+              NavigationUIVisibility="Hidden"
+              Background="{StaticResource BackgroundBrush}"/>
+    </Grid>
+</Window>

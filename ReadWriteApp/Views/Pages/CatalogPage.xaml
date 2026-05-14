@@ -1,0 +1,182 @@
+<Page x:Class="ReadWriteApp.Views.Pages.CatalogPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Каталог книг"
+      xmlns:helpers="clr-namespace:ReadWriteApp.Helpers"
+      Loaded="Page_Loaded">
+    <Page.Resources>
+        <helpers:BoolToVisibilityConverter x:Key="BTVC"/>
+        <helpers:InverseBoolToVisibilityConverter x:Key="IBTVC"/>
+    </Page.Resources>
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0"
+                  Text="Каталог книг"
+                  FontSize="28"
+                  FontWeight="Bold"
+                  Foreground="{StaticResource PrimaryBrush}"
+                  Margin="0,0,0,20"/>
+
+        <Border Grid.Row="1"
+                Background="White"
+                CornerRadius="8"
+                Padding="15"
+                Margin="0,0,0,20">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <TextBox x:Name="SearchTextBox"
+                        Grid.Row="0"
+                        Style="{StaticResource ModernTextBoxStyle}"
+                        Margin="0,0,0,10"
+                        TextChanged="SearchTextBox_TextChanged">
+                    <TextBox.InputBindings>
+                        <KeyBinding Key="Return" Command="{Binding SearchCommand}"/>
+                    </TextBox.InputBindings>
+                </TextBox>
+                <TextBlock Text="Поиск по названию или автору..."
+                          IsHitTestVisible="False"
+                          VerticalAlignment="Center"
+                          HorizontalAlignment="Left"
+                          Margin="25,0,0,10"
+                          Foreground="Gray"
+                          FontSize="14">
+                    <TextBlock.Style>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Visibility" Value="Collapsed"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Text, ElementName=SearchTextBox}" Value="">
+                                    <Setter Property="Visibility" Value="Visible"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
+
+                <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Left">
+                    <StackPanel Margin="0,0,15,0">
+                        <TextBlock Text="Сортировка"
+                                  Style="{StaticResource FormLabelStyle}"/>
+                        <ComboBox x:Name="SortComboBox"
+                                 Style="{StaticResource ModernComboBoxStyle}"
+                                 Width="200"
+                                 SelectionChanged="FilterChanged">
+                            <ComboBoxItem Content="По алфавиту (А-Я)" IsSelected="True" Tag="title_asc"/>
+                            <ComboBoxItem Content="По алфавиту (Я-А)" Tag="title_desc"/>
+                            <ComboBoxItem Content="По рейтингу (выше)" Tag="rating_desc"/>
+                            <ComboBoxItem Content="По рейтингу (ниже)" Tag="rating_asc"/>
+                        </ComboBox>
+                    </StackPanel>
+
+                    <StackPanel Margin="0,0,15,0">
+                        <TextBlock Text="Жанры"
+                                  Style="{StaticResource FormLabelStyle}"/>
+                        <Button x:Name="GenreFilterButton"
+                               Content="Выбрать жанры"
+                               Style="{StaticResource SecondaryButtonStyle}"
+                               Width="150"
+                               Click="GenreFilterButton_Click"/>
+                    </StackPanel>
+
+                    <Button Content="Сбросить фильтры"
+                           Style="{StaticResource SecondaryButtonStyle}"
+                           VerticalAlignment="Bottom"
+                           Click="ResetFiltersButton_Click"
+                           Margin="0,0,0,0"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <ScrollViewer Grid.Row="2"
+                     VerticalScrollBarVisibility="Auto"
+                     HorizontalScrollBarVisibility="Disabled">
+            <ItemsControl x:Name="BooksItemsControl">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <WrapPanel Orientation="Horizontal"/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource BookCardStyle}"
+                               Width="220"
+                               Height="350"
+                               Cursor="Hand"
+                               MouseLeftButtonDown="BookCard_Click">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="200"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="*"/>
+                                </Grid.RowDefinitions>
+
+                                <Border Grid.Row="0"
+                                       Background="#E0E0E0"
+                                       CornerRadius="5">
+                                    <Image Source="{Binding CoverImagePath, TargetNullValue={StaticResource DefaultBookCover}}"
+                                          Stretch="UniformToFill"
+                                          VerticalAlignment="Center"
+                                          HorizontalAlignment="Center"/>
+                                </Border>
+
+                                <TextBlock Grid.Row="1"
+                                          Text="{Binding Title}"
+                                          FontSize="16"
+                                          FontWeight="Bold"
+                                          Foreground="{StaticResource TextBrush}"
+                                          TextWrapping="Wrap"
+                                          MaxHeight="45"
+                                          TextTrimming="CharacterEllipsis"
+                                          Margin="0,10,0,5"/>
+
+                                <TextBlock Grid.Row="2"
+                                          FontSize="13"
+                                          Foreground="Gray"
+                                          Margin="0,0,0,5">
+                                    <Run Text="Автор: "/>
+                                    <Run Text="{Binding AuthorName}" FontWeight="SemiBold"/>
+                                </TextBlock>
+
+                                <StackPanel Grid.Row="3" Orientation="Horizontal" Margin="0,0,0,5">
+                                    <TextBlock Text="★"
+                                              FontSize="16"
+                                              Foreground="#F39C12"
+                                              VerticalAlignment="Center"/>
+                                    <TextBlock FontSize="14"
+                                              Foreground="{StaticResource TextBrush}"
+                                              VerticalAlignment="Center"
+                                              Margin="5,0,0,0">
+                                        <Run Text="{Binding AverageRating, StringFormat='{}{0:F1}'}"/>
+                                        <Run Text="/10"/>
+                                    </TextBlock>
+                                </StackPanel>
+
+                                <Button Grid.Row="4"
+                                       Content="+"
+                                       Style="{StaticResource SecondaryButtonStyle}"
+                                       VerticalAlignment="Center"
+                                       FontSize="14"
+                                       FontWeight="Bold"
+                                       Height="30"
+                                       Click="AddToListButton_Click"
+                                       Tag="{Binding BookId}"
+                                       ToolTip="Добавить в список чтения"/>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+    </Grid>
+</Page>

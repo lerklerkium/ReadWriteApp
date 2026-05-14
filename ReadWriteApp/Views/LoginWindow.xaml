@@ -1,0 +1,83 @@
+<Window x:Class="ReadWriteApp.Views.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Читай, Пиши и не Спиши - Вход"
+        Height="670" Width="600"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        Background="{StaticResource BackgroundBrush}">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="{StaticResource PrimaryBrush}" Padding="20">
+            <StackPanel>
+                <TextBlock Text="Читай, Пиши и не Спиши"
+                          FontSize="24"
+                          FontWeight="Bold"
+                          Foreground="White"
+                          HorizontalAlignment="Center"/>
+                <TextBlock Text="Платформа для начинающих авторов"
+                          FontSize="14"
+                          Foreground="White"
+                          Opacity="0.8"
+                          HorizontalAlignment="Center"
+                          Margin="0,5,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <Border Grid.Row="1"
+                Background="White"
+                CornerRadius="10"
+                Margin="30"
+                Padding="30">
+            <Border.Effect>
+                <DropShadowEffect Color="Gray" Opacity="0.2" BlurRadius="15" ShadowDepth="3"/>
+            </Border.Effect>
+
+            <StackPanel>
+                <TextBlock x:Name="FormTitleTextBlock"
+                          Text="Авторизация"
+                          FontSize="20"
+                          FontWeight="Bold"
+                          Foreground="{StaticResource PrimaryBrush}"
+                          HorizontalAlignment="Center"
+                          Margin="0,0,0,20"/>
+
+                <TextBlock Text="Логин" Style="{StaticResource FormLabelStyle}"/>
+                <TextBox x:Name="LoginTextBox"
+                        Style="{StaticResource ModernTextBoxStyle}"
+                        Margin="0,0,0,15"/>
+
+                <TextBlock x:Name="EmailLabel"
+                          Text="Email"
+                          Style="{StaticResource FormLabelStyle}"
+                          Visibility="Collapsed"/>
+                <TextBox x:Name="EmailTextBox"
+                        Style="{StaticResource ModernTextBoxStyle}"
+                        Margin="0,0,0,15"
+                        Visibility="Collapsed"/>
+
+                <TextBlock Text="Пароль" Style="{StaticResource FormLabelStyle}"/>
+                <PasswordBox x:Name="PasswordBox"
+                            Style="{StaticResource ModernPasswordBoxStyle}"
+                            Margin="0,0,0,20"/>
+
+                <CheckBox x:Name="RegisterModeCheckBox"
+                         Content="Регистрация нового пользователя"
+                         Style="{StaticResource ModernCheckBoxStyle}"
+                         Margin="0,0,0,20"
+                         Checked="RegisterModeCheckBox_Checked"
+                         Unchecked="RegisterModeCheckBox_Unchecked"/>
+
+                <Button x:Name="SubmitButton"
+                       Content="Войти"
+                       Style="{StaticResource PrimaryButtonStyle}"
+                       Click="SubmitButton_Click"
+                       Height="40"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

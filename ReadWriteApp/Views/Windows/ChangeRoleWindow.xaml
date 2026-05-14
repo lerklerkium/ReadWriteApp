@@ -1,0 +1,34 @@
+<Window x:Class="ReadWriteApp.Views.ChangeRoleWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Изменить роль"
+        Height="350" Width="350"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Background="{StaticResource BackgroundBrush}"
+        Loaded="Window_Loaded">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0"
+                  Text="Выберите новую роль"
+                  FontSize="16"
+                  FontWeight="SemiBold"
+                  Foreground="{StaticResource PrimaryBrush}"
+                  Margin="0,0,0,20"/>
+
+        <StackPanel Grid.Row="1" VerticalAlignment="Center">
+            <StackPanel x:Name="RoleButtonsPanel">
+            </StackPanel>
+
+            <Button Content="Отмена"
+                   Style="{StaticResource SecondaryButtonStyle}"
+                   Height="40"
+                   Margin="0,15,0,0"
+                   Click="CancelButton_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>
