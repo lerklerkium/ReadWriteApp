@@ -4,7 +4,8 @@
              StartupUri="Views/LoginWindow.xaml">
     <Application.Resources>
         <ResourceDictionary>
-            <BitmapImage x:Key="DefaultBookCover" UriSource="pack://siteoforigin:,,,/data/no-cover.png" />
+            <BitmapImage x:Key="DefaultBookCover" UriSource="pack://
+                         origin:,,,/data/no-cover.png" />
             <Color x:Key="PrimaryColor">#2C3E50</Color>
             <Color x:Key="SecondaryColor">#3498DB</Color>
             <Color x:Key="AccentColor">#E74C3C</Color>

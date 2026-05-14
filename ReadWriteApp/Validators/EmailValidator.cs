@@ -6,13 +6,13 @@ namespace ReadWriteApp.Validators
 {
     public static class EmailValidator
     {
-        // ========================================================
+        //!!!!!!!!!!!!!!
         // Здесь можно добавить список доменов верхнего уровня
-        // для дополнительной валидации. Если список пуст - проверка
-        // на домены верхнего уровня не выполняется.
+        // для дополнительной валидации. Если список пуст
+        // то проверка на домены верхнего уровня не выполняется.
         // Пример использования:
         // private static List<string> allowedTLDs = new List<string> { "com", "ru", "org", "net", "info" };
-        // ========================================================
+        //!!!!!!!!!!!!
         private static List<string> allowedTLDs = new List<string>();
 
         private static readonly string emailPattern =
