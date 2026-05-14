@@ -70,4 +70,16 @@ namespace ReadWriteApp.DTOs
         public DateTime RequestDate { get; set; }
         public bool IsProcessed { get; set; }
     }
+
+    public class BookUnfreezeRequestDTO
+    {
+        public int RequestId { get; set; }
+        public int BookId { get; set; }
+        public string BookTitle { get; set; }
+        public int UserId { get; set; }
+        public string UserDisplayName { get; set; }
+        public string RequestText { get; set; }
+        public DateTime RequestDate { get; set; }
+        public bool IsProcessed { get; set; }
+    }
 }

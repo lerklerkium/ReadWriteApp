@@ -109,7 +109,6 @@ namespace ReadWriteApp.Views.Pages
                 }
             }
         }
-
         private void DisputeFreezeButton_Click(object sender, RoutedEventArgs e)
         {
             if (sender is Button button && button.Tag is int bookId)
@@ -117,12 +116,13 @@ namespace ReadWriteApp.Views.Pages
                 var disputeWindow = new TextRequestWindow(
                     "Оспорить заморозку книги",
                     "Опишите причину, по которой книга должна быть разморожена:",
-                    TextRequestWindow.RequestType.Unfreeze
+                    TextRequestWindow.RequestType.BookUnfreeze,
+                    bookId 
                 );
 
                 if (disputeWindow.ShowDialog() == true)
                 {
-                    MessageBox.Show("Ваша заявка отправлена на рассмотрение",
+                    MessageBox.Show("Ваша заявка на разморозку книги отправлена на рассмотрение",
                         "Успех", MessageBoxButton.OK, MessageBoxImage.Information);
                 }
             }

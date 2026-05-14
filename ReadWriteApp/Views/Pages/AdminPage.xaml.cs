@@ -38,6 +38,25 @@ namespace ReadWriteApp.Views.Pages
                         }
                         break;
 
+                    case "BookUnfreezeRequests":
+                        using (var bookUnfreezeService = new BookUnfreezeRequestService())
+                        {
+                            var requests = await bookUnfreezeService.GetPendingBookUnfreezeRequestsAsync();
+                            BookUnfreezeRequestsItemsControl.ItemsSource = requests;
+
+                            if (requests.Count == 0)
+                            {
+                                NoBookUnfreezeRequestsTextBlock.Visibility = Visibility.Visible;
+                                BookUnfreezeRequestsItemsControl.Visibility = Visibility.Collapsed;
+                            }
+                            else
+                            {
+                                NoBookUnfreezeRequestsTextBlock.Visibility = Visibility.Collapsed;
+                                BookUnfreezeRequestsItemsControl.Visibility = Visibility.Visible;
+                            }
+                        }
+                        break;
+
                     case "UnfreezeRequests":
                         using (var adminService = new AdminService())
                         {
@@ -92,6 +111,7 @@ namespace ReadWriteApp.Views.Pages
             if (sender is Button button && button.Tag is string tab)
             {
                 ComplaintsTabButton.Style = (Style)FindResource("SecondaryButtonStyle");
+                BookUnfreezeRequestsTabButton.Style = (Style)FindResource("SecondaryButtonStyle");
                 UnfreezeRequestsTabButton.Style = (Style)FindResource("SecondaryButtonStyle");
                 AuthorRequestsTabButton.Style = (Style)FindResource("SecondaryButtonStyle");
                 FrozenBooksTabButton.Style = (Style)FindResource("SecondaryButtonStyle");
@@ -101,6 +121,7 @@ namespace ReadWriteApp.Views.Pages
                 button.Style = (Style)FindResource("PrimaryButtonStyle");
 
                 ComplaintsPanel.Visibility = Visibility.Collapsed;
+                BookUnfreezeRequestsPanel.Visibility = Visibility.Collapsed;
                 UnfreezeRequestsPanel.Visibility = Visibility.Collapsed;
                 AuthorRequestsPanel.Visibility = Visibility.Collapsed;
                 FrozenBooksPanel.Visibility = Visibility.Collapsed;
@@ -112,6 +133,9 @@ namespace ReadWriteApp.Views.Pages
                 {
                     case "Complaints":
                         ComplaintsPanel.Visibility = Visibility.Visible;
+                        break;
+                    case "BookUnfreezeRequests":
+                        BookUnfreezeRequestsPanel.Visibility = Visibility.Visible;
                         break;
                     case "UnfreezeRequests":
                         UnfreezeRequestsPanel.Visibility = Visibility.Visible;
@@ -199,6 +223,53 @@ namespace ReadWriteApp.Views.Pages
             }
         }
 
+        private async void ApproveBookUnfreezeButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (sender is Button button && button.Tag is int requestId)
+            {
+                await ProcessBookUnfreezeRequest(requestId, true);
+            }
+        }
+
+        private async void RejectBookUnfreezeButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (sender is Button button && button.Tag is int requestId)
+            {
+                await ProcessBookUnfreezeRequest(requestId, false);
+            }
+        }
+
+        private async System.Threading.Tasks.Task ProcessBookUnfreezeRequest(int requestId, bool approve)
+        {
+            try
+            {
+                using (var bookUnfreezeService = new BookUnfreezeRequestService())
+                {
+                    bool success = await bookUnfreezeService.ProcessBookUnfreezeRequestAsync(requestId, approve);
+
+                    if (success)
+                    {
+                        string message = approve
+                            ? "Заявка одобрена, книга разморожена"
+                            : "Заявка отклонена";
+                        MessageBox.Show(message, "Успех", MessageBoxButton.OK, MessageBoxImage.Information);
+                        await LoadTabContent();
+                    }
+                    else
+                    {
+                        MessageBox.Show("Не удалось обработать заявку",
+                            "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                AppLogger.LogError($"Ошибка при обработке заявки на разморозку книги {requestId}", ex);
+                MessageBox.Show("Произошла ошибка при обработке заявки",
+                    "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
         private async void ApproveUnfreezeButton_Click(object sender, RoutedEventArgs e)
         {
             if (sender is Button button && button.Tag is int requestId)
@@ -238,7 +309,7 @@ namespace ReadWriteApp.Views.Pages
             }
             catch (Exception ex)
             {
-                AppLogger.LogError($"Ошибка при обработке заявки на разморозку {requestId}", ex);
+                AppLogger.LogError($"Ошибка при обработке заявки на разморозку аккаунта {requestId}", ex);
                 MessageBox.Show("Произошла ошибка при обработке заявки",
                     "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
             }
@@ -357,6 +428,13 @@ namespace ReadWriteApp.Views.Pages
         {
             if (sender is Button button && button.Tag is int userId)
             {
+                if (userId == SessionManager.GetUserId())
+                {
+                    MessageBox.Show("Вы не можете изменить роль собственного аккаунта.",
+                        "Действие запрещено", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
+
                 var changeRoleWindow = new ChangeRoleWindow(userId);
                 if (changeRoleWindow.ShowDialog() == true)
                 {
@@ -382,6 +460,13 @@ namespace ReadWriteApp.Views.Pages
         {
             if (sender is Button button && button.Tag is int userId)
             {
+                if (userId == SessionManager.GetUserId())
+                {
+                    MessageBox.Show("Вы не можете изменить статус заморозки собственного аккаунта.",
+                        "Действие запрещено", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
+
                 var user = AllUsersItemsControl.ItemsSource.Cast<dynamic>()
                     .FirstOrDefault(u => u.UserId == userId);
 
